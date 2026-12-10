@@ -72,8 +72,10 @@ function render(text) {
   function el(tag, cls, str) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
-    if (str) str.split('*').forEach(function (part, i) {
-      e.append(i % 2 ? Object.assign(document.createElement('i'), {textContent: part}) : part);
+    // **words** are bold, *words* are italic
+    if (str) str.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).forEach(function (part) {
+      var m = part.match(/^(\*\*?)([^*]+)\1$/);
+      e.append(m ? Object.assign(document.createElement(m[1] === '*' ? 'i' : 'b'), {textContent: m[2]}) : part);
     });
     return e;
   }

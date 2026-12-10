@@ -7,7 +7,7 @@
 Zak Foster
 
 == tagline
-is a quilt artist, author, teacher, and community host using repurposed textiles and storytelling to explore Southern memory, imagine collective futures, and bring makers together
+is a **quilt artist**, **author**, **teacher**, and **community host** using repurposed textiles and storytelling to explore Southern memory, imagine collective futures, and bring makers together
 
 == email
 zak@zakfoster.com
