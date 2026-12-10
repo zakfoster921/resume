@@ -22,6 +22,7 @@ h1{display:inline;margin:0 .28em 0 0;font-family:inherit;font-size:21px;font-wei
 .tagline{display:inline;font-size:21px}
 .contact{display:inline;text-transform:uppercase;margin:0;padding:0;list-style:none}
 .contact li{display:inline;margin-left:.25em}
+.contact li:first-child{margin-left:0}
 .contact li::before{content:'\2605\FE0E  ';color:#000}
 .contact li:last-child::after{content:'  \2605\FE0E';color:#000}
 .box{margin-top:32px;padding:0}
@@ -45,7 +46,7 @@ footer img{width:130px;height:auto}
  .top{grid-template-columns:1fr}.top img{order:-1}
  .lead{grid-template-columns:1fr;gap:14px}
  .now{grid-template-columns:1fr}
- .rows li{grid-template-columns:1fr;gap:0}
+ .rows li{display:block}.when{margin-right:10px}
 }
 @media print{
  body{background:#fff;font-size:11pt}main{padding:0;max-width:none}
@@ -87,7 +88,7 @@ function render(text) {
   signed.alt = 'Zak signature';
   var lead = el('div', 'lead'), about = el('div');
   about.append(el('h1', '', one('name')), el('p', 'tagline', one('tagline')));
-  about.append(contact);  // links run on at the end of the description
+  about.append(el('br'), contact);  // links start on their own line under the description
   lead.append(signed, about);
   intro.append(lead);
   [link('EMAIL', 'mailto:' + one('email'))].concat(
