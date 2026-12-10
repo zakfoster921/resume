@@ -17,13 +17,19 @@ h1,h2,.when{font-family:'Space Mono',ui-monospace,monospace}
 h1{display:inline;margin:0 .28em 0 0;font-family:inherit;font-size:21px;font-weight:400}
 .top{display:block}
 .top img{width:100%;height:auto;transform:rotate(-1deg);border-radius:2px}
-.top img.sig{display:block;width:200px;transform:none;border-radius:0;margin:0 0 16px}
+.top img.sig{display:block;width:200px;transform:none;border-radius:0;margin:0}
+.lead{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center}
 .tagline{display:inline;font-size:21px}
-.contact{margin-top:14px;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:0;margin-left:0;margin-right:0;padding:0;list-style:none}
-.box{margin-top:32px;padding:18px 22px 18px 24px;border:2px solid #000;border-radius:4px}
-.now{margin:0;padding:0;list-style:disc;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.contact{display:inline;text-transform:uppercase;margin:0;padding:0;list-style:none}
+.contact li{display:inline;margin-left:.25em}
+.contact li::before{content:'\2605\FE0E  ';color:#000}
+.contact li:last-child::after{content:'  \2605\FE0E';color:#000}
+.box{margin-top:32px;padding:0}
+.nut{width:1.1em;height:1.1em;vertical-align:-.18em;margin-left:8px;fill:none;stroke:#000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.now{margin:0;padding:0;list-style:disc;display:grid;grid-template-columns:1fr;gap:6px 24px}
 .now li{margin-left:18px}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0;font-size:13px}
+.jump{margin-top:32px}
 nav a{font-family:'Space Mono',ui-monospace,monospace;text-transform:uppercase;text-decoration:none;color:var(--teal);border:1px solid var(--teal);border-radius:4px;padding:6px 12px}
 nav a:hover,nav a:focus-visible{background:var(--teal);color:#fff}
 button{font:500 15px 'Space Grotesk',system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:4px;padding:8px 16px;cursor:pointer;margin-top:18px}
@@ -37,12 +43,13 @@ footer{margin-top:44px}
 footer img{width:130px;height:auto}
 @media(max-width:600px){
  .top{grid-template-columns:1fr}.top img{order:-1}
+ .lead{grid-template-columns:1fr;gap:14px}
  .now{grid-template-columns:1fr}
  .rows li{grid-template-columns:1fr;gap:0}
 }
 @media print{
  body{background:#fff;font-size:11pt}main{padding:0;max-width:none}
- nav,button,.top img,footer{display:none}.top{display:block}
+ nav,.jump,button,.top img,footer{display:none}.top,.lead{display:block}
  .box{padding:0;margin-top:14px;border:0}.now{padding-left:4px}
  section{margin-top:18px}h2{break-after:avoid}li{break-inside:avoid}
  .rows li{grid-template-columns:100px 1fr;padding:3px 0;border-top-width:1px}.rows{border-bottom-width:1px}
@@ -78,13 +85,17 @@ function render(text) {
   var signed = el('img', 'sig');
   signed.src = 'zak-signature.png';
   signed.alt = 'Zak signature';
-  intro.append(signed, el('h1', '', one('name')), el('p', 'tagline', one('tagline')));
+  var lead = el('div', 'lead'), about = el('div');
+  about.append(el('h1', '', one('name')), el('p', 'tagline', one('tagline')));
+  about.append(contact);  // links run on at the end of the description
+  lead.append(signed, about);
+  intro.append(lead);
   [link('EMAIL', 'mailto:' + one('email'))].concat(
     (data.links || []).map(function (l) { var p = l.split('|'); return link(p[0].trim(), p[1].trim()); })
-  ).forEach(function (node) { var li = el('li'); li.append(node); contact.append(li); });
+  ).forEach(function (node) { var li = el('li'); li.append(node); contact.append(' ', li); });
   var button = el('button', '', 'Print or save as PDF');
   button.onclick = function () { window.print(); };
-  intro.append(contact);
+  
   if (window.top === window) intro.append(button);  // printing is blocked inside preview frames
   
   
@@ -103,9 +114,12 @@ function render(text) {
     });
     now.append(li);
   });
-  box.append(el('h2', '', 'ZAK IN A NUTSHELL'), now);
+  var nut = el('h2', '', 'ZAK IN A NUTSHELL');
+  nut.insertAdjacentHTML('beforeend', '<svg class="nut" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(35 12 12)"><path d="M12 2c3.3 0 5.5 2.3 5.5 5.3 0 2-1.300 3-1.300 4.700s1.300 2.700 1.300 4.700c0 3-2.200 5.300-5.5 5.300s-5.5-2.300-5.5-5.3c0-2 1.3-3 1.3-4.7S6.500 9.300 6.500 7.300C6.500 4.300 8.700 2 12 2z"/><path d="M10 6l1 1M13.500 7.500l1 1M10.500 10l1 1M12.500 13.500l1 1M10 16.500l1 1M13.500 17.500l1 1"/></g></svg>');
+  box.append(nut, now);
   page.append(box);
 
+  page.append(el('h2', 'jump', 'JUMP TO A SECTION'));
   var nav = el('nav');
   nav.setAttribute('aria-label', 'Sections');
   page.append(nav);
