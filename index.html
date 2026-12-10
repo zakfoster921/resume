@@ -22,12 +22,11 @@ h1{display:inline;margin:0 .28em 0 0;font-family:inherit;font-size:21px;font-wei
 .contact{display:inline;text-transform:uppercase;margin:0;padding:0;list-style:none}
 .contact li{display:inline;margin-left:.25em}
 .contact li:first-child{margin-left:0}
-.contact li::before{content:'\2605\FE0E  ';color:#000}
-.contact li:last-child::after{content:'  \2605\FE0E';color:#000}
+.contact li+li::before{content:'\2014  ';color:#000}
 .box{margin-top:32px;padding:0}
 .nut{width:1.1em;height:1.1em;vertical-align:-.18em;margin-left:8px;fill:none;stroke:#000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .now{margin:0;padding:0;list-style:disc;display:grid;grid-template-columns:1fr;gap:6px 24px}
-.now li{margin-left:18px}
+.now>li{margin-left:18px}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:0;font-size:13px}
 .jump{margin-top:32px}
 nav a{font-family:'Space Mono',ui-monospace,monospace;text-transform:uppercase;text-decoration:none;color:var(--teal);border:1px solid var(--teal);border-radius:4px;padding:6px 12px}
@@ -88,7 +87,7 @@ function render(text) {
   signed.alt = 'Zak signature';
   var lead = el('div', 'lead'), about = el('div');
   about.append(el('h1', '', one('name')), el('p', 'tagline', one('tagline')));
-  about.append(el('br'), contact);  // links start on their own line under the description
+  
   lead.append(signed, about);
   intro.append(lead);
   [link('EMAIL', 'mailto:' + one('email'))].concat(
@@ -116,6 +115,9 @@ function render(text) {
   });
   var nut = el('h2', '', 'ZAK IN A NUTSHELL');
   nut.insertAdjacentHTML('beforeend', '<svg class="nut" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(35 12 12)"><path d="M12 2c3.3 0 5.5 2.3 5.5 5.3 0 2-1.300 3-1.300 4.700s1.300 2.700 1.300 4.700c0 3-2.200 5.300-5.5 5.300s-5.5-2.300-5.5-5.3c0-2 1.3-3 1.3-4.7S6.500 9.300 6.500 7.300C6.500 4.300 8.700 2 12 2z"/><path d="M10 6l1 1M13.500 7.500l1 1M10.500 10l1 1M12.500 13.500l1 1M10 16.500l1 1M13.500 17.500l1 1"/></g></svg>');
+  var first = el('li');  // contact links are the first bullet
+  first.append(contact);
+  now.prepend(first);
   box.append(nut, now);
   page.append(box);
 
