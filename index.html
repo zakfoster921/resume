@@ -14,12 +14,14 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 'Space Gro
 main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
 a{color:var(--teal);text-underline-offset:3px}
 h1,h2,.when{font-family:'Space Mono',ui-monospace,monospace}
-h1{font-style:italic;margin:0;font-size:clamp(34px,8vw,52px);line-height:1.1;font-weight:400;text-transform:uppercase}
+h1{display:inline;margin:0 .28em 0 0;font-family:inherit;font-size:21px;font-weight:400}
 .top{display:block}
 .top img{width:100%;height:auto;transform:rotate(-1deg);border-radius:2px}
-.tagline{font-size:21px;margin:12px 0}
-.contact{text-transform:uppercase;display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none}
-.now{margin:32px 0 0;padding:18px 22px 18px 24px;list-style:disc;background:#fff;color:var(--ink);border:2px solid #000;border-radius:4px;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.top img.sig{display:block;width:200px;transform:none;border-radius:0;margin:0 0 16px}
+.tagline{display:inline;font-size:21px}
+.contact{margin-top:14px;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:0;margin-left:0;margin-right:0;padding:0;list-style:none}
+.box{margin-top:32px;padding:18px 22px 18px 24px;border:2px solid #000;border-radius:4px}
+.now{margin:0;padding:0;list-style:disc;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
 .now li{margin-left:18px}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;font-size:13px}
 nav a{font-family:'Space Mono',ui-monospace,monospace;text-transform:uppercase;text-decoration:none;color:var(--teal);border:1px solid var(--teal);border-radius:4px;padding:6px 12px}
@@ -41,7 +43,7 @@ footer img{width:130px;height:auto}
 @media print{
  body{background:#fff;font-size:11pt}main{padding:0;max-width:none}
  nav,button,.top img,footer{display:none}.top{display:block}
- .now{background:none;color:var(--ink);padding:0 0 0 4px;margin-top:14px;border:0}
+ .box{padding:0;margin-top:14px;border:0}.now{padding-left:4px}
  section{margin-top:18px}h2{break-after:avoid}li{break-inside:avoid}
  .rows li{grid-template-columns:100px 1fr;padding:3px 0;border-top-width:1px}.rows{border-bottom-width:1px}
 }
@@ -73,7 +75,10 @@ function render(text) {
   page.textContent = '';
 
   var top = el('header', 'top'), intro = el('div'), contact = el('ul', 'contact');
-  intro.append(el('h1', '', one('name')), el('p', 'tagline', one('tagline')));
+  var signed = el('img', 'sig');
+  signed.src = 'zak-signature.png';
+  signed.alt = 'Zak signature';
+  intro.append(signed, el('h1', '', one('name')), el('p', 'tagline', one('tagline')));
   [link('EMAIL', 'mailto:' + one('email'))].concat(
     (data.links || []).map(function (l) { var p = l.split('|'); return link(p[0].trim(), p[1].trim()); })
   ).forEach(function (node) { var li = el('li'); li.append(node); contact.append(li); });
@@ -87,9 +92,19 @@ function render(text) {
   top.append(intro);
   page.append(top);
 
-  var now = el('ul', 'now');
-  (data.now || []).forEach(function (l) { now.append(el('li', '', l)); });
-  page.append(now);
+  var box = el('div', 'box'), now = el('ul', 'now');
+  (data.now || []).forEach(function (l) {
+    // [words](address) makes just those words a link
+    var li = el('li');
+    l.split(/(\[[^\]]+\]\([^)\s]+\))/).forEach(function (part) {
+      var m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+      if (m) li.append(link(m[1], m[2]));
+      else if (part) li.append.apply(li, Array.from(el('span', '', part).childNodes));
+    });
+    now.append(li);
+  });
+  box.append(el('h2', '', 'ZAK IN A NUTSHELL'), now);
+  page.append(box);
 
   var nav = el('nav');
   nav.setAttribute('aria-label', 'Sections');
