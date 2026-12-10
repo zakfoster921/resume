@@ -17,8 +17,7 @@ h1,h2,.when{font-family:'Space Mono',ui-monospace,monospace}
 h1{display:inline;margin:0 .28em 0 0;font-family:inherit;font-size:21px;font-weight:400}
 .top{display:block}
 .top img{width:100%;height:auto;transform:rotate(-1deg);border-radius:2px}
-.top img.sig{display:block;width:200px;transform:none;border-radius:0;margin:0}
-.lead{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center}
+.top img.sig{display:block;width:200px;transform:none;border-radius:0;margin:0 0 32px}
 .tagline{display:inline;font-size:21px}
 .contact{display:inline;text-transform:uppercase;margin:0;padding:0;list-style:none}
 .contact li{display:inline;margin-left:.25em}
@@ -33,27 +32,26 @@ nav{display:flex;flex-wrap:wrap;gap:8px;margin:0;font-size:13px}
 .jump{margin-top:32px}
 nav a{font-family:'Space Mono',ui-monospace,monospace;text-transform:uppercase;text-decoration:none;color:var(--teal);border:1px solid var(--teal);border-radius:4px;padding:6px 12px}
 nav a:hover,nav a:focus-visible{background:var(--teal);color:#fff}
-button{font:500 15px 'Space Grotesk',system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:4px;padding:8px 16px;cursor:pointer;margin-top:18px}
+button{font:500 15px 'Space Grotesk',system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:4px;padding:8px 16px;cursor:pointer;margin-top:44px}
 section{margin-top:40px;scroll-margin-top:16px}
 h2{font-size:20px;text-transform:uppercase;margin:0 0 10px}
 .rows{list-style:none;margin:0;padding:0;border-bottom:2px dashed var(--rule)}
-.rows li{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:9px 0;border-top:2px dashed var(--rule)}
+.rows li{display:grid;grid-template-columns:1fr 130px;gap:12px;padding:9px 0;border-top:2px dashed var(--rule)}
 .rows li.plain{display:block}
-.when{font-size:14px;padding-top:2px}
+.when{font-size:14px;padding-top:2px;order:2;text-align:right}
 footer{margin-top:44px}
 footer img{width:130px;height:auto}
 @media(max-width:600px){
  .top{grid-template-columns:1fr}.top img{order:-1}
- .lead{grid-template-columns:1fr;gap:14px}
  .now{grid-template-columns:1fr}
- .rows li{display:block}.when{margin-right:10px}
+ .rows li{display:flow-root}.when{float:right;margin-left:12px}
 }
 @media print{
  body{background:#fff;font-size:11pt}main{padding:0;max-width:none}
  nav,.jump,button,.top img,footer{display:none}.top,.lead{display:block}
  .box{padding:0;margin-top:14px;border:0}.now{padding-left:4px}
  section{margin-top:18px}h2{break-after:avoid}li{break-inside:avoid}
- .rows li{grid-template-columns:100px 1fr;padding:3px 0;border-top-width:1px}.rows{border-bottom-width:1px}
+ .rows li{grid-template-columns:1fr 100px;padding:3px 0;border-top-width:1px}.rows{border-bottom-width:1px}
 }
 </style>
 </head>
@@ -99,7 +97,6 @@ function render(text) {
   var button = el('button', '', 'Save as PDF');
   button.onclick = function () { window.print(); };
   
-  if (window.top === window) intro.append(button);  // printing is blocked inside preview frames
   
   
   
@@ -143,6 +140,7 @@ function render(text) {
     a.onclick = function (e) { e.preventDefault(); s.scrollIntoView({behavior: 'smooth'}); };
     nav.append(a);
   });
+  if (window.top === window) page.append(button);  // printing is blocked inside preview frames
 
 }
 fetch('resume.txt', {cache: 'no-cache'}).then(function (r) {
