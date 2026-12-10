@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zak Foster Resume</title>
+<meta name="claude:search" content="Resume and artist CV for Zak Foster. Lists exhibitions, teaching, press, collaborations and residencies on one scrolling page.">
+<meta name="description" content="Resume of Zak Foster, textile artist and quilting educator in Sewanee, Tennessee">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{--ink:#18282C;--paper:#FFFFFF;--teal:#1D4E5C;--rust:#874B45;--rule:#AFA593;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 'Space Grotesk',system-ui,sans-serif;overflow-wrap:break-word}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--teal);text-underline-offset:3px}
+h1,h2,.when{font-family:'Space Mono',ui-monospace,monospace}
+h1{font-style:italic;margin:0;font-size:clamp(34px,8vw,52px);line-height:1.1;font-weight:400;text-transform:uppercase}
+.top{display:block}
+.top img{width:100%;height:auto;transform:rotate(-1deg);border-radius:2px}
+.tagline{font-size:21px;margin:12px 0}
+.contact{text-transform:uppercase;display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none}
+.now{margin:32px 0 0;padding:18px 22px 18px 24px;list-style:disc;background:#fff;color:var(--ink);border:2px solid #000;border-radius:4px;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.now li{margin-left:18px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;font-size:13px}
+nav a{font-family:'Space Mono',ui-monospace,monospace;text-transform:uppercase;text-decoration:none;color:var(--teal);border:1px solid var(--teal);border-radius:4px;padding:6px 12px}
+nav a:hover,nav a:focus-visible{background:var(--teal);color:#fff}
+button{font:500 15px 'Space Grotesk',system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:4px;padding:8px 16px;cursor:pointer;margin-top:18px}
+section{margin-top:40px;scroll-margin-top:16px}
+h2{font-size:20px;text-transform:uppercase;margin:0 0 10px}
+.rows{list-style:none;margin:0;padding:0;border-bottom:2px dashed var(--rule)}
+.rows li{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:9px 0;border-top:2px dashed var(--rule)}
+.rows li.plain{display:block}
+.when{font-size:14px;padding-top:2px}
+footer{margin-top:44px}
+footer img{width:130px;height:auto}
+@media(max-width:600px){
+ .top{grid-template-columns:1fr}.top img{order:-1}
+ .now{grid-template-columns:1fr}
+ .rows li{grid-template-columns:1fr;gap:0}
+}
+@media print{
+ body{background:#fff;font-size:11pt}main{padding:0;max-width:none}
+ nav,button,.top img,footer{display:none}.top{display:block}
+ .now{background:none;color:var(--ink);padding:0 0 0 4px;margin-top:14px;border:0}
+ section{margin-top:18px}h2{break-after:avoid}li{break-inside:avoid}
+ .rows li{grid-template-columns:100px 1fr;padding:3px 0;border-top-width:1px}.rows{border-bottom-width:1px}
+}
+</style>
+</head>
+<body>
+<main id="page"><p>Loading…</p><noscript><p>This resume needs JavaScript. Email zak@zakfoster.com for a copy.</p></noscript></main>
+<script>
+function render(text) {
+  var order = [], data = {}, key = null;
+  text.split(/\r?\n/).forEach(function (line) {
+    line = line.trim();
+    if (!line || line.indexOf('//') === 0) return;
+    var m = line.match(/^==\s*(.+)$/);
+    if (m) { key = m[1]; order.push(key); data[key] = []; }
+    else if (key) data[key].push(line);
+  });
+  function el(tag, cls, str) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (str) str.split('*').forEach(function (part, i) {
+      e.append(i % 2 ? Object.assign(document.createElement('i'), {textContent: part}) : part);
+    });
+    return e;
+  }
+  function link(label, href) { var a = el('a', '', label); a.href = href; return a; }
+  function one(k) { return (data[k] || []).join(' '); }
+  var page = document.getElementById('page');
+  page.textContent = '';
+
+  var top = el('header', 'top'), intro = el('div'), contact = el('ul', 'contact');
+  intro.append(el('h1', '', one('name')), el('p', 'tagline', one('tagline')));
+  [link('EMAIL', 'mailto:' + one('email'))].concat(
+    (data.links || []).map(function (l) { var p = l.split('|'); return link(p[0].trim(), p[1].trim()); })
+  ).forEach(function (node) { var li = el('li'); li.append(node); contact.append(li); });
+  var button = el('button', '', 'Print or save as PDF');
+  button.onclick = function () { window.print(); };
+  intro.append(contact);
+  if (window.top === window) intro.append(button);  // printing is blocked inside preview frames
+  
+  
+  
+  top.append(intro);
+  page.append(top);
+
+  var now = el('ul', 'now');
+  (data.now || []).forEach(function (l) { now.append(el('li', '', l)); });
+  page.append(now);
+
+  var nav = el('nav');
+  nav.setAttribute('aria-label', 'Sections');
+  page.append(nav);
+
+  var header = ['name', 'tagline', 'location', 'email', 'links', 'now'];
+  order.filter(function (k) { return header.indexOf(k) < 0; }).forEach(function (k, i) {
+    var s = el('section'), ul = el('ul', 'rows');
+    s.id = 's' + i;
+    data[k].forEach(function (line) {
+      var cut = line.indexOf('|'), li = el('li', cut < 0 ? 'plain' : '');
+      if (cut < 0) li.append(el('span', '', line));
+      else li.append(el('span', 'when', line.slice(0, cut).trim()), el('span', '', line.slice(cut + 1).trim()));
+      ul.append(li);
+    });
+    s.append(el('h2', '', k), ul);
+    page.append(s);
+    var a = link(k, '#' + s.id);
+    a.onclick = function (e) { e.preventDefault(); s.scrollIntoView({behavior: 'smooth'}); };
+    nav.append(a);
+  });
+
+}
+fetch('resume.txt', {cache: 'no-cache'}).then(function (r) {
+  if (!r.ok) throw new Error(r.status);
+  return r.text();
+}).then(render).catch(function () {
+  document.getElementById('page').textContent = 'The resume could not load. Email zak@zakfoster.com for a copy.';
+});
+</script>
+</body>
+</html>
