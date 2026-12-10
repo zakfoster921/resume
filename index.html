@@ -94,7 +94,7 @@ function render(text) {
   [link('EMAIL', 'mailto:' + one('email'))].concat(
     (data.links || []).map(function (l) { var p = l.split('|'); return link(p[0].trim(), p[1].trim()); })
   ).forEach(function (node) { var li = el('li'); li.append(node); contact.append(' ', li); });
-  var button = el('button', '', 'Print or save as PDF');
+  var button = el('button', '', 'Save as PDF');
   button.onclick = function () { window.print(); };
   
   if (window.top === window) intro.append(button);  // printing is blocked inside preview frames
